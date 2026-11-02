@@ -14,14 +14,14 @@
 
 | 产品名称      | 产品版本     |
 | --------- | -------- |
-| BoostVirt | 26.2.RC1 |
+| Kunpeng BoostKit | 26.2.RC1 |
 
 #### 软件版本配套说明
 
 | 特性名称          | 软件类型          | 版本                                      |
 | ------------- | ------------- | ----------------------------------------- |
-| 鲲鹏性能指标监控插件      | - OS <br>- Kubernates <br>- Containerd <br> - Go <br> - docker <br> - kube-prometheus        | - openEuler 24.03 LTS SP3 <br>- 1.28.X <br>- 1.7.X <br> - 1.25.0 <br> - 18.09.0 <br> - release-0.16                 |
-| 鲲鹏物理拓扑绑核插件   | - OS <br> - Kubernates <br> - Containerd | - openEuler 24.03 LTS SP3 <br> - 1.34.7 <br>- 2.1.7 |
+| 鲲鹏性能指标监控插件      | - OS <br>- Kubernetes <br>- Containerd <br> - Go <br> - docker <br> - kube-prometheus        | - openEuler 24.03 LTS SP3 <br>- 1.28.X <br>- 1.7.X <br> - 1.25.0 <br> - 18.09.0 <br> - release-0.16                 |
+| 鲲鹏物理拓扑绑核插件   | - OS <br> - Kubernetes <br> - Containerd | - openEuler 24.03 LTS SP3 <br> - 1.34.7 <br>- 2.1.7 |
 | CubeSandbox 鲲鹏适配和优化用户指南 | - OS <br> - CubeSandbox | - openEuler 24.03 LTS SP3 6.6.0-145.3.34.165及以上内核 <br> - 0.5.1 |
 
 #### 硬件版本配套说明
@@ -54,7 +54,7 @@
 
 ##### CubeSandbox 鲲鹏适配和优化用户指南
 
-鲲鹏首次发布CubeSandbox 鲲鹏适配和优化用户指南，正式支持CubeSandbox沙箱在鲲鹏服务器上部署并提供优化指导，实现沙箱极速启动
+鲲鹏首次发布CubeSandbox 鲲鹏适配和优化用户指南，正式支持CubeSandbox沙箱在鲲鹏服务器上部署并提供优化指导，实现沙箱极速启动。
 
 #### 已解决的问题
 
@@ -86,13 +86,13 @@
 
 | 产品名称      | 产品版本     |
 | --------- | -------- |
-| BoostVirt | 26.1.RC1 |
+| Kunpeng BoostKit | 26.1.RC1 |
 
 #### 软件版本配套说明
 
 | 特性名称          | 软件类型          | 版本                                      |
 | ------------- | ------------- | ----------------------------------------- |
-| 鲲鹏在离线混部插件      | - OS <br>- Kubernates <br>- Containerd           | - openEuler 24.03 LTS SP4 <br>- 1.28.X <br>- 1.7.X                    |
+| 鲲鹏在离线混部插件      | - OS <br>- Kubernetes <br>- Containerd           | - openEuler 24.03 LTS SP4 <br>- 1.28.X <br>- 1.7.X                    |
 | 大页内存减配优化   | - OS<br>- libvirt<br>- QEMU | - openEuler 24.03 LTS SP3 (OLK 6.6内核)<br>- 9.10.0 <br>- 8.2.0 |
 | 大规格虚拟机IPI时延优化 | - OS<br>- libvirt<br>- QEMU | - openEuler 24.03 LTS SP3 (OLK 6.6内核6.6.0-135)<br>- 9.10.0 <br>- 8.2.0 |
 | 多ITS负载均衡    | - OS<br>- libvirt<br>- QEMU<br>- BIOS | - openEuler 24.03 LTS SP3 (OLK 6.6内核6.6.0-133)<br>- 9.10.0 <br>- 8.2.0<br> - 10.79 |
@@ -173,7 +173,7 @@
 
 | 产品名称      | 产品版本     |
 | --------- | -------- |
-| BoostVirt | 26.0.RC1 |
+| Kunpeng BoostKit | 26.0.RC1 |
 
 #### 软件版本配套说明
 
