@@ -254,11 +254,11 @@ vKAE可以应用于虚拟化和云原生场景。
 
         >![](public_sys-resources/icon-note.gif) **说明：** 
         >查询网卡node的NUMA亲和性，还可以通过以下命令：
->
+        >
         >```shell
         >lspci -vvv -s 07:00.0 | grep NUMA
         >```
->
+        >
         >可以看到，该物理网卡亲和NUMA node0。
         >![执行lspci -vvv -s 07:00.0 | grep NUMA后回显网卡亲和NUMA node0的截图](figures/zh-cn_image_0000002090673913.png)
 
@@ -272,7 +272,7 @@ vKAE可以应用于虚拟化和云原生场景。
 
         ![执行ls cpu后列出NUMA node0对应CPU核编号为0-31的目录列表截图](figures/zh-cn_image_0000002016159808.png)
 
-    1. 物理网卡创建了3个VF之后，查看物理网卡和虚拟网卡的bus信息。
+    4. 物理网卡创建了3个VF之后，查看物理网卡和虚拟网卡的bus信息。
 
         ```shell
         cd /sys/class/net/enp7s0
@@ -293,7 +293,7 @@ vKAE可以应用于虚拟化和云原生场景。
 
         ![物理网卡创建了3个VF之后的操作界面截图（图2）](figures/zh-cn_image_0000002052493921.png)
 
-    2. 查看网卡VF的PCI编号。
+    5. 查看网卡VF的PCI编号。
         - 方式一：
 
             ```shell
@@ -339,7 +339,7 @@ vKAE可以应用于虚拟化和云原生场景。
 
             可以发现其PCI编号是按照规律进行递增的。
 
-    3. 通过**ip a**可以查看创建出来的3个网卡VF，命名为enp7s0v0，enp7s0v1和enp7s0v2。
+    6. 通过**ip a**可以查看创建出来的3个网卡VF，命名为enp7s0v0，enp7s0v1和enp7s0v2。
 
         ```shell
         ip a
@@ -347,13 +347,13 @@ vKAE可以应用于虚拟化和云原生场景。
 
         ![通过ip a可以查看创建出来的3个网卡VF的操作界面截图](figures/zh-cn_image_0000002016311604.png)
 
-    4. 关闭虚拟机。
+    7. 关闭虚拟机。
 
         ```shell
         virsh shutdown <虚拟机名称>
         ```
 
-    5. 修改虚拟机的配置文件，将以下内容复制到虚拟机的配置文件的<devices\>标签中，将虚拟网卡VF直通到虚拟机。
+    8. 修改虚拟机的配置文件，将以下内容复制到虚拟机的配置文件的<devices\>标签中，将虚拟网卡VF直通到虚拟机。
 
         ```xml
         <hostdev mode='subsystem' type='pci' managed='yes'>
@@ -364,7 +364,7 @@ vKAE可以应用于虚拟化和云原生场景。
         </hostdev>
         ```
 
-    6. 启动虚拟机，查看配置是否生效。
+    9. 启动虚拟机，查看配置是否生效。
 
         ```shell
         virsh start <虚拟机名称>
@@ -456,26 +456,12 @@ vKAE可以应用于虚拟化和云原生场景。
         [[ $1 ]] && $1 || bind
         ```
 
-        >![](public_sys-resources/icon-note.gif) **说明：** 
-        >使用举例
-        >1. 运行下述命令，默认将网段为192.168的网卡的队列深度设置为48，即将网卡绑定到CPU的前48个核上。
->
-        > ```shell
-        > sh irq.sh
-        >    ```
->
-        >2. 读取网卡绑核信息。
->
-        > ```shell
-        > sh irq.sh check eth1
-        >    ```
->
-        > **eth1**为网卡名称，请根据实际情况修改。<br>
-        >3.  将**eth1**队列深度修改为**24**，并循环绑定到**'0 1 2 3'** 四个核上。支持连续绑核，例如连续绑核至 **'1-3,6,7-9'**。
->
-        > ```shell
-        > sh irq.sh bind eth1 24 '0 1 2 3'
-        >    ```
+        >![](public_sys-resources/icon-note.gif) **说明：** 使用举例如下：
+        >
+        >1. 运行`sh irq.sh`，默认将网段为192.168的网卡的队列深度设置为48，即将网卡绑定到CPU的前48个核上。
+        >2. 运行`sh irq.sh check eth1`，读取网卡绑核信息。其中，
+        > `eth1`为网卡名称，请根据实际情况修改。
+        >3. 运行`sh irq.sh bind eth1 24 '0 1 2 3'`，将`eth1`队列深度修改为`24`，并循环绑定到`'0 1 2 3'`四个核上。支持连续绑核，例如连续绑核至`'1-3,6,7-9'`。
 
     3. 执行网卡中断绑核命令。
 
@@ -1207,25 +1193,25 @@ vKAE可以应用于虚拟化和云原生场景。
         >![](public_sys-resources/icon-note.gif) **说明：** 
         >多种方式的重启和退出Nginx命令。
         >- 重启Nginx。
->
+        >
         > ```shell
         > sudo systemctl restart nginx
         >    ```
->
+        >
         >- 优雅重启Nginx。
->
+        >
         > ```shell
         > sudo nginx -s reload
         >    ```
->
+        >
         >- 退出Nginx。
->
+        >
         > ```shell
         > /usr/local/nginx/sbin/nginx -s quit
         >    ```
->
+        >
         > 或者
->
+        >
         > ```shell
         > /usr/local/nginx/sbin/nginx -s stop
         >    ```
@@ -1496,7 +1482,7 @@ vKAE可以应用于虚拟化和云原生场景。
 
         >![](public_sys-resources/icon-note.gif) **说明：** 
         >若要自己创建OpenSSL证书，可在新的路径下运行下述命令：
->
+        >
         >```shell
         >openssl genrsa -des3 -out server_2048.key 2048
         >openssl rsa -in server_2048.key -out server_2048.key
@@ -1769,36 +1755,35 @@ vKAE可以应用于虚拟化和云原生场景。
     }
     ```
 
-    >![](public_sys-resources/icon-note.gif) **说明：** 
-    >- 该配置文件中，HTTP使用的端口号为8080，HTTPS使用的端口号为8090。
-    >- worker\_processes为服务端线程数，worker\_cpu\_affinity为NUMA亲和性，可根据需要设置服务端的线程数，同时对应改变NUMA亲和性部分。
-    >- 如果要使用4个服务端线程，将“worker\_processes”和“worker\_cpu\_affinity”参数修改为如下：
-    >
-    > ```shell
-    > worker_processes 4;
-    > worker_cpu_affinity
-    > 1
-    > 10
-    > 100
-    > 1000;
-    >    ```
-    >
-    >- 如果要配置使能KAE+参数未调优过的Nginx**异步模式**的配置文件内容，请先创建一个名为async\_nginx\__x_\_worker.conf（x表示使用的线程个数）的配置文件，并将上述配置文件内容拷贝到async\_nginx\__x_\_worker.conf文件中，再分别将以下三行内容前面的\#号删除：
-    >
-    > ```shell
-    > #listen       8090 ssl http2 so_keepalive=off asynch;
-    > #listen       [::]:8090 ssl http2 so_keepalive=off asynch;
-    > # ssl_asynch on;
-    >    ```
-    >
-    > 最后在以下两行内容前面分别添加 **\#** 号：
-    >
-    > ```shell
-    > listen       8090 ssl http2 so_keepalive=off;
-    > listen       [::]:8090 ssl http2 so_keepalive=off;
-    >    ```
-    >
-    >- 如果要使用参数调优过的Nginx配置文件，可以直接使用[9](#li10813133111559)中的配置文件。
+    - 该配置文件中，HTTP使用的端口号为8080，HTTPS使用的端口号为8090。
+    - worker\_processes为服务端线程数，worker\_cpu\_affinity为NUMA亲和性，可根据需要设置服务端的线程数，同时对应改变NUMA亲和性部分。
+    - 如果要使用4个服务端线程，将“worker\_processes”和“worker\_cpu\_affinity”参数修改为如下：
+        >
+        > ```shell
+        > worker_processes 4;
+        > worker_cpu_affinity
+        > 1
+        > 10
+        > 100
+        > 1000;
+        >    ```
+        >
+    - 如果要配置使能KAE+参数未调优过的Nginx**异步模式**的配置文件内容，请先创建一个名为async\_nginx\__x_\_worker.conf（x表示使用的线程个数）的配置文件，并将上述配置文件内容拷贝到async\_nginx\__x_\_worker.conf文件中，再分别将以下三行内容前面的\#号删除：
+        >
+        > ```shell
+        > #listen       8090 ssl http2 so_keepalive=off asynch;
+        > #listen       [::]:8090 ssl http2 so_keepalive=off asynch;
+        > # ssl_asynch on;
+        >    ```
+        >
+        > 最后在以下两行内容前面分别添加 **\#** 号：
+        >
+        > ```shell
+        > listen       8090 ssl http2 so_keepalive=off;
+        > listen       [::]:8090 ssl http2 so_keepalive=off;
+        >    ```
+        >
+    - 如果要使用参数调优过的Nginx配置文件，可以直接使用[9](#li10813133111559)中的配置文件。
 
 3. 按“Esc”键，输入 **:wq!** ，按“Enter”保存并退出编辑。
 4. 在客户端上使用HTTPress对HTTPS短连接进行压力测试。

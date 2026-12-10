@@ -1,8 +1,8 @@
 # libvirt使能MPAM 用户指南
 
-## 特性描述<a name="ZH-CN_TOPIC_0000002518685864"></a>
-
 本文主要介绍如何在鲲鹏服务器上配置虚拟机的内存带宽以及Cache Line，并提供了libvirt的安装指导以及虚拟机XML的配置指导。
+
+## 特性描述<a name="ZH-CN_TOPIC_0000002518685864"></a>
 
 运行在同一NUMA节点上的虚拟机共享内存带宽以及Cache Line等公共资源。当共享资源有限时，虚拟机之间可能出现资源争抢，导致性能下降。客户希望通过配置虚拟机的带宽和缓存上限来限制虚拟机的资源使用，避免多租户间的相互干扰，提升云主机的可用性。MPAM（Memory System Resource Partitioning and Monitoring，内存系统资源分区与监控）提供限制进程最大内存使用带宽及Cache Line数量的功能，需要在libvirt上适配此特性，支持通过XML直接配置虚拟机DDR bandwidth和缓存大小。
 
